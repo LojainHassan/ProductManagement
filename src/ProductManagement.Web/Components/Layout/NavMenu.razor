@@ -1,5 +1,18 @@
 <nav class="nav-menu">
-    <NavLink href="" Match="NavLinkMatch.All">Dashboard</NavLink>
-    <NavLink href="products">Products</NavLink>
-    <NavLink href="categories">Categories</NavLink>
+    <AuthorizeView>
+        <Authorized>
+            <NavLink href="" Match="NavLinkMatch.All">Dashboard</NavLink>
+            <NavLink href="products">Products</NavLink>
+            <NavLink href="categories">Categories</NavLink>
+            <NavLink href="profile">Profile</NavLink>
+            <form method="post" action="/logout" class="logout-form">
+                <AntiforgeryToken />
+                <button type="submit">Logout</button>
+            </form>
+        </Authorized>
+        <NotAuthorized>
+            <NavLink href="login">Login</NavLink>
+            <NavLink href="register">Register</NavLink>
+        </NotAuthorized>
+    </AuthorizeView>
 </nav>

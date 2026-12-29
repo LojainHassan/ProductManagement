@@ -4,15 +4,26 @@
     gap: 0.35rem;
 }
 
-.nav-menu a {
+.nav-menu a,
+.logout-form button {
     color: #d7e2f2;
     text-decoration: none;
     padding: 0.65rem 0.8rem;
     border-radius: 0.55rem;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
 }
 
 .nav-menu a.active,
-.nav-menu a:hover {
+.nav-menu a:hover,
+.logout-form button:hover {
     background: rgba(255, 255, 255, 0.1);
     color: white;
+}
+
+.logout-form {
+    margin-top: 0.6rem;
 }

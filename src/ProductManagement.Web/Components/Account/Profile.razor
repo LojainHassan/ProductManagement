@@ -1,0 +1,142 @@
+@page "/profile"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@using System.Security.Claims
+@inject IAccountService AccountService
+
+<PageTitle>Profile</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1>User profile</h1>
+        <p class="muted">Update your account details and password.</p>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(_message))
+{
+    <div class="alert @(_succeeded ? "alert-success" : "alert-error")">@_message</div>
+}
+
+@if (_profile is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <div class="panel" style="margin-bottom: 1rem;">
+        <h2>Account</h2>
+        <p class="muted">@_profile.Email · joined @_profile.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</p>
+        <EditForm Model="_profileModel" OnValidSubmit="SaveProfileAsync">
+            <DataAnnotationsValidator />
+            <div class="form-grid">
+                <label>
+                    Full name
+                    <InputText @bind-Value="_profileModel.FullName" />
+                    <ValidationMessage For="() => _profileModel.FullName" />
+                </label>
+                <label>
+                    Phone number
+                    <InputText @bind-Value="_profileModel.PhoneNumber" />
+                    <ValidationMessage For="() => _profileModel.PhoneNumber" />
+                </label>
+                <button class="btn btn-primary" type="submit">Save profile</button>
+            </div>
+        </EditForm>
+    </div>
+
+    <div class="panel">
+        <h2>Change password</h2>
+        <EditForm Model="_passwordModel" OnValidSubmit="ChangePasswordAsync">
+            <DataAnnotationsValidator />
+            <div class="form-grid">
+                <label>
+                    Current password
+                    <InputText type="password" @bind-Value="_passwordModel.CurrentPassword" />
+                    <ValidationMessage For="() => _passwordModel.CurrentPassword" />
+                </label>
+                <label>
+                    New password
+                    <InputText type="password" @bind-Value="_passwordModel.NewPassword" />
+                    <ValidationMessage For="() => _passwordModel.NewPassword" />
+                </label>
+                <label>
+                    Confirm new password
+                    <InputText type="password" @bind-Value="_passwordModel.ConfirmPassword" />
+                    <ValidationMessage For="() => _passwordModel.ConfirmPassword" />
+                </label>
+                <button class="btn btn-primary" type="submit">Update password</button>
+            </div>
+        </EditForm>
+    </div>
+}
+
+@code {
+    private ProfileDto? _profile;
+    private readonly UpdateProfileDto _profileModel = new();
+    private ChangePasswordDto _passwordModel = new();
+    private string? _userId;
+    private string? _message;
+    private bool _succeeded;
+
+    [CascadingParameter]
+    private Task<AuthenticationState>? AuthenticationStateTask { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (AuthenticationStateTask is null)
+        {
+            return;
+        }
+
+        var state = await AuthenticationStateTask;
+        _userId = state.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(_userId))
+        {
+            return;
+        }
+
+        _profile = await AccountService.GetProfileAsync(_userId);
+        if (_profile is not null)
+        {
+            _profileModel.FullName = _profile.FullName;
+            _profileModel.PhoneNumber = _profile.PhoneNumber;
+        }
+    }
+
+    private async Task SaveProfileAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_userId))
+        {
+            return;
+        }
+
+        var result = await AccountService.UpdateProfileAsync(_userId, _profileModel);
+        ShowResult(result, "Profile updated.");
+        if (result.Succeeded)
+        {
+            _profile = await AccountService.GetProfileAsync(_userId);
+        }
+    }
+
+    private async Task ChangePasswordAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_userId))
+        {
+            return;
+        }
+
+        var result = await AccountService.ChangePasswordAsync(_userId, _passwordModel);
+        ShowResult(result, "Password updated.");
+        if (result.Succeeded)
+        {
+            _passwordModel = new ChangePasswordDto();
+        }
+    }
+
+    private void ShowResult(IdentityOperationResult result, string successMessage)
+    {
+        _succeeded = result.Succeeded;
+        _message = result.Succeeded ? successMessage : string.Join(" ", result.Errors);
+    }
+}

@@ -138,6 +138,22 @@ h1, h2, h3 {
     color: #8a1f1f;
 }
 
+.alert-success {
+    background: #d9f5e5;
+    color: #17663a;
+}
+
+.checkbox-row {
+    display: flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.auth-card h1 {
+    margin-bottom: 0.35rem;
+}
+
 .valid.modified:not([type=checkbox]) {
     outline: 1px solid #26b050;
 }
