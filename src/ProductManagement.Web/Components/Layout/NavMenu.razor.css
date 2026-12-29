@@ -1,0 +1,18 @@
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.nav-menu a {
+    color: #d7e2f2;
+    text-decoration: none;
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.55rem;
+}
+
+.nav-menu a.active,
+.nav-menu a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}

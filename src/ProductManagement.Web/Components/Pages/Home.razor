@@ -1,0 +1,84 @@
+﻿@page "/"
+@inject IDashboardService DashboardService
+
+<PageTitle>Dashboard</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="muted">Overview of products stored in SQL Server.</p>
+    </div>
+    <a class="btn btn-primary" href="products/new">Add product</a>
+</div>
+
+@if (_dashboard is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <div class="cards">
+        <div class="card">
+            <div class="label">Products</div>
+            <div class="value">@_dashboard.ProductCount</div>
+        </div>
+        <div class="card">
+            <div class="label">Categories</div>
+            <div class="value">@_dashboard.CategoryCount</div>
+        </div>
+        <div class="card">
+            <div class="label">Low stock</div>
+            <div class="value">@_dashboard.LowStockCount</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Recent products</h2>
+        @if (_dashboard.RecentProducts.Count == 0)
+        {
+            <p class="muted">No products yet.</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>SKU</th>
+                        <th>Category</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in _dashboard.RecentProducts)
+                    {
+                        <tr>
+                            <td>@product.Name</td>
+                            <td>@product.Sku</td>
+                            <td>@product.CategoryName</td>
+                            <td>@product.StockQuantity</td>
+                            <td><span class="badge @StatusClass(product.Status)">@product.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+}
+
+@code {
+    private DashboardDto? _dashboard;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _dashboard = await DashboardService.GetAsync();
+    }
+
+    private static string StatusClass(ProductStatus status) => status switch
+    {
+        ProductStatus.Active => "badge-active",
+        ProductStatus.Draft => "badge-draft",
+        _ => "badge-discontinued"
+    };
+}

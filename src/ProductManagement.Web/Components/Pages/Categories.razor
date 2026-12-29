@@ -1,0 +1,145 @@
+@page "/categories"
+@inject ICategoryService CategoryService
+
+<PageTitle>Categories</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1>Categories</h1>
+        <p class="muted">Group products for the catalog.</p>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(_error))
+{
+    <div class="alert alert-error">@_error</div>
+}
+
+<div class="panel" style="margin-bottom: 1rem;">
+    <h2>@(_editId is null ? "Add category" : "Edit category")</h2>
+    <EditForm Model="_model" OnValidSubmit="SaveAsync">
+        <DataAnnotationsValidator />
+        <div class="form-grid">
+            <label>
+                Name
+                <InputText @bind-Value="_model.Name" />
+                <ValidationMessage For="() => _model.Name" />
+            </label>
+            <label>
+                Description
+                <InputTextArea @bind-Value="_model.Description" />
+            </label>
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">Save</button>
+                @if (_editId is not null)
+                {
+                    <button class="btn btn-secondary" type="button" @onclick="ResetForm">Cancel</button>
+                }
+            </div>
+        </div>
+    </EditForm>
+</div>
+
+<div class="panel">
+    @if (_categories is null)
+    {
+        <p>Loading...</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Products</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var category in _categories)
+                {
+                    <tr>
+                        <td>@category.Name</td>
+                        <td>@category.Description</td>
+                        <td>@category.ProductCount</td>
+                        <td class="actions">
+                            <button class="btn btn-secondary" @onclick="() => Edit(category)">Edit</button>
+                            <button class="btn btn-danger" @onclick="() => DeleteAsync(category.Id)">Delete</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@code {
+    private IReadOnlyList<CategoryDto>? _categories;
+    private readonly SaveCategoryDto _model = new();
+    private int? _editId;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _categories = await CategoryService.GetAllAsync();
+    }
+
+    private void Edit(CategoryDto category)
+    {
+        _editId = category.Id;
+        _model.Name = category.Name;
+        _model.Description = category.Description;
+        _error = null;
+    }
+
+    private void ResetForm()
+    {
+        _editId = null;
+        _model.Name = string.Empty;
+        _model.Description = null;
+    }
+
+    private async Task SaveAsync()
+    {
+        try
+        {
+            _error = null;
+            if (_editId is null)
+            {
+                await CategoryService.CreateAsync(_model);
+            }
+            else
+            {
+                await CategoryService.UpdateAsync(_editId.Value, _model);
+            }
+
+            ResetForm();
+            await LoadAsync();
+        }
+        catch (DomainException ex)
+        {
+            _error = ex.Message;
+        }
+    }
+
+    private async Task DeleteAsync(int id)
+    {
+        try
+        {
+            _error = null;
+            await CategoryService.DeleteAsync(id);
+            if (_editId == id)
+            {
+                ResetForm();
+            }
+            await LoadAsync();
+        }
+        catch (DomainException ex)
+        {
+            _error = ex.Message;
+        }
+    }
+}

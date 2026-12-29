@@ -1,0 +1,170 @@
+:root {
+    font-family: "Segoe UI", sans-serif;
+    color: #17324d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    background: #f4f7fb;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.muted {
+    color: #5d7188;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.card, .panel {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.1rem 1.2rem;
+    box-shadow: 0 8px 24px rgba(16, 35, 63, 0.06);
+}
+
+.card .label {
+    color: #5d7188;
+    font-size: 0.9rem;
+}
+
+.card .value {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.btn {
+    border: 0;
+    border-radius: 0.55rem;
+    padding: 0.55rem 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: #3d7eff;
+    color: white;
+}
+
+.btn-secondary {
+    background: #e7eef8;
+    color: #17324d;
+}
+
+.btn-danger {
+    background: #d64545;
+    color: white;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th, .table td {
+    text-align: left;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid #e6edf5;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    background: #e7eef8;
+}
+
+.badge-active { background: #d9f5e5; color: #17663a; }
+.badge-draft { background: #fff1cc; color: #8a5a00; }
+.badge-discontinued { background: #f8d6d6; color: #8a1f1f; }
+
+.form-grid {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 640px;
+}
+
+.form-grid label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+    font: inherit;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #c9d6e5;
+    border-radius: 0.5rem;
+}
+
+.actions {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.alert {
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.alert-error {
+    background: #fdecec;
+    color: #8a1f1f;
+}
+
+.valid.modified:not([type=checkbox]) {
+    outline: 1px solid #26b050;
+}
+
+.invalid {
+    outline: 1px solid #e50000;
+}
+
+.validation-message {
+    color: #e50000;
+    font-weight: 400;
+}
+
+#blazor-error-ui {
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+.blazor-error-boundary {
+    background: #b32121;
+    padding: 1rem;
+    color: white;
+}

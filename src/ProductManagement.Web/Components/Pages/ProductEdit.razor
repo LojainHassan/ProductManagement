@@ -1,0 +1,138 @@
+@page "/products/new"
+@page "/products/{Id:int}"
+@inject IProductService ProductService
+@inject ICategoryService CategoryService
+@inject NavigationManager Navigation
+
+<PageTitle>@(_isNew ? "New product" : "Edit product")</PageTitle>
+
+<div class="page-header">
+    <div>
+        <h1>@(_isNew ? "New product" : "Edit product")</h1>
+        <p class="muted">Saved through the application layer into SQL Server.</p>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(_error))
+{
+    <div class="alert alert-error">@_error</div>
+}
+
+@if (_categories is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <div class="panel">
+        <EditForm Model="_model" OnValidSubmit="SaveAsync">
+            <DataAnnotationsValidator />
+            <div class="form-grid">
+                <label>
+                    Name
+                    <InputText @bind-Value="_model.Name" />
+                    <ValidationMessage For="() => _model.Name" />
+                </label>
+                <label>
+                    SKU
+                    <InputText @bind-Value="_model.Sku" />
+                    <ValidationMessage For="() => _model.Sku" />
+                </label>
+                <label>
+                    Category
+                    <InputSelect @bind-Value="_model.CategoryId">
+                        <option value="0">Select a category</option>
+                        @foreach (var category in _categories)
+                        {
+                            <option value="@category.Id">@category.Name</option>
+                        }
+                    </InputSelect>
+                    <ValidationMessage For="() => _model.CategoryId" />
+                </label>
+                <label>
+                    Price
+                    <InputNumber @bind-Value="_model.Price" />
+                    <ValidationMessage For="() => _model.Price" />
+                </label>
+                <label>
+                    Stock
+                    <InputNumber @bind-Value="_model.StockQuantity" />
+                    <ValidationMessage For="() => _model.StockQuantity" />
+                </label>
+                <label>
+                    Status
+                    <InputSelect @bind-Value="_model.Status">
+                        @foreach (var status in Enum.GetValues<ProductStatus>())
+                        {
+                            <option value="@status">@status</option>
+                        }
+                    </InputSelect>
+                </label>
+                <label>
+                    Description
+                    <InputTextArea @bind-Value="_model.Description" />
+                </label>
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Save</button>
+                    <a class="btn btn-secondary" href="products">Cancel</a>
+                </div>
+            </div>
+        </EditForm>
+    </div>
+}
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private readonly SaveProductDto _model = new();
+    private IReadOnlyList<CategoryDto>? _categories;
+    private string? _error;
+    private bool _isNew => Id is null or 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _categories = await CategoryService.GetAllAsync();
+
+        if (_isNew)
+        {
+            return;
+        }
+
+        var product = await ProductService.GetByIdAsync(Id!.Value);
+        if (product is null)
+        {
+            Navigation.NavigateTo("products");
+            return;
+        }
+
+        _model.Name = product.Name;
+        _model.Sku = product.Sku;
+        _model.Description = product.Description;
+        _model.Price = product.Price;
+        _model.StockQuantity = product.StockQuantity;
+        _model.Status = product.Status;
+        _model.CategoryId = product.CategoryId;
+    }
+
+    private async Task SaveAsync()
+    {
+        try
+        {
+            _error = null;
+            if (_isNew)
+            {
+                await ProductService.CreateAsync(_model);
+            }
+            else
+            {
+                await ProductService.UpdateAsync(Id!.Value, _model);
+            }
+
+            Navigation.NavigateTo("products");
+        }
+        catch (DomainException ex)
+        {
+            _error = ex.Message;
+        }
+    }
+}
