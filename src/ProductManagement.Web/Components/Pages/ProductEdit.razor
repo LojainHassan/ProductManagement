@@ -1,5 +1,7 @@
 @page "/products/new"
 @page "/products/{Id:int}"
+@rendermode InteractiveServer
+@attribute [Authorize]
 @inject IProductService ProductService
 @inject ICategoryService CategoryService
 @inject NavigationManager Navigation
