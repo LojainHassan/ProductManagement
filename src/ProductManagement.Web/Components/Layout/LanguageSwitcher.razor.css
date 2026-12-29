@@ -1,0 +1,21 @@
+.lang-switch {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.lang-switch a {
+    color: inherit;
+    text-decoration: none;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+
+.lang-switch a.active,
+.lang-switch a:hover {
+    background: #3d7eff;
+    color: white;
+}

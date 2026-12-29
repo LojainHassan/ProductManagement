@@ -2,54 +2,55 @@
 @rendermode InteractiveServer
 @attribute [Authorize]
 @inject IDashboardService DashboardService
+@inject IStringLocalizer<SharedResources> L
 
-<PageTitle>Dashboard</PageTitle>
+<PageTitle>@L["Dashboard"]</PageTitle>
 
 <div class="page-header">
     <div>
-        <h1>Dashboard</h1>
-        <p class="muted">Overview of products stored in SQL Server.</p>
+        <h1>@L["Dashboard"]</h1>
+        <p class="muted">@L["DashboardSubtitle"]</p>
     </div>
-    <a class="btn btn-primary" href="products/new">Add product</a>
+    <a class="btn btn-primary" href="products/new">@L["AddProduct"]</a>
 </div>
 
 @if (_dashboard is null)
 {
-    <p>Loading...</p>
+    <p>@L["Loading"]</p>
 }
 else
 {
     <div class="cards">
         <div class="card">
-            <div class="label">Products</div>
+            <div class="label">@L["Products"]</div>
             <div class="value">@_dashboard.ProductCount</div>
         </div>
         <div class="card">
-            <div class="label">Categories</div>
+            <div class="label">@L["Categories"]</div>
             <div class="value">@_dashboard.CategoryCount</div>
         </div>
         <div class="card">
-            <div class="label">Low stock</div>
+            <div class="label">@L["LowStock"]</div>
             <div class="value">@_dashboard.LowStockCount</div>
         </div>
     </div>
 
     <div class="panel">
-        <h2>Recent products</h2>
+        <h2>@L["RecentProducts"]</h2>
         @if (_dashboard.RecentProducts.Count == 0)
         {
-            <p class="muted">No products yet.</p>
+            <p class="muted">@L["NoProductsYet"]</p>
         }
         else
         {
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Name</th>
-                        <th>SKU</th>
-                        <th>Category</th>
-                        <th>Stock</th>
-                        <th>Status</th>
+                        <th>@L["Name"]</th>
+                        <th>@L["Sku"]</th>
+                        <th>@L["Category"]</th>
+                        <th>@L["Stock"]</th>
+                        <th>@L["Status"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -60,7 +61,7 @@ else
                             <td>@product.Sku</td>
                             <td>@product.CategoryName</td>
                             <td>@product.StockQuantity</td>
-                            <td><span class="badge @StatusClass(product.Status)">@product.Status</span></td>
+                            <td><span class="badge @StatusClass(product.Status)">@L[$"Status.{product.Status}"]</span></td>
                         </tr>
                     }
                 </tbody>

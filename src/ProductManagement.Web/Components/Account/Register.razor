@@ -7,11 +7,12 @@
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
 @inject NavigationManager Navigation
+@inject IStringLocalizer<SharedResources> L
 
-<PageTitle>Register</PageTitle>
+<PageTitle>@L["Register"]</PageTitle>
 
-<h1>Register</h1>
-<p class="muted">Create an account to manage products.</p>
+<h1>@L["Register"]</h1>
+<p class="muted">@L["RegisterSubtitle"]</p>
 
 @if (_errors.Count > 0)
 {
@@ -27,27 +28,27 @@
     <DataAnnotationsValidator />
     <div class="form-grid">
         <label>
-            Full name
+            @L["FullName"]
             <InputText @bind-Value="Input.FullName" autocomplete="name" />
             <ValidationMessage For="() => Input.FullName" />
         </label>
         <label>
-            Email
+            @L["Email"]
             <InputText @bind-Value="Input.Email" autocomplete="username" />
             <ValidationMessage For="() => Input.Email" />
         </label>
         <label>
-            Password
+            @L["Password"]
             <InputText type="password" @bind-Value="Input.Password" autocomplete="new-password" />
             <ValidationMessage For="() => Input.Password" />
         </label>
         <label>
-            Confirm password
+            @L["ConfirmPassword"]
             <InputText type="password" @bind-Value="Input.ConfirmPassword" autocomplete="new-password" />
             <ValidationMessage For="() => Input.ConfirmPassword" />
         </label>
-        <button class="btn btn-primary" type="submit">Create account</button>
-        <p class="muted">Already registered? <a href="login">Login</a></p>
+        <button class="btn btn-primary" type="submit">@L["CreateAccount"]</button>
+        <p class="muted">@L["AlreadyRegistered"] <a href="login">@L["Login"]</a></p>
     </div>
 </EditForm>
 
@@ -69,14 +70,14 @@
         var result = await AccountService.RegisterAsync(Input);
         if (!result.Succeeded || string.IsNullOrWhiteSpace(result.UserId))
         {
-            _errors.AddRange(result.Errors);
+            _errors.AddRange(result.Errors.Select(error => ErrorLocalizer.Translate(L, error)));
             return;
         }
 
         var user = await UserManager.FindByIdAsync(result.UserId);
         if (user is null)
         {
-            _errors.Add("The account was created, but sign-in failed.");
+            _errors.Add(L["SignInFailed"]);
             return;
         }
 

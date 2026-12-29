@@ -5,11 +5,12 @@
 @using ProductManagement.Infrastructure.Identity
 @inject SignInManager<ApplicationUser> SignInManager
 @inject NavigationManager Navigation
+@inject IStringLocalizer<SharedResources> L
 
-<PageTitle>Login</PageTitle>
+<PageTitle>@L["Login"]</PageTitle>
 
-<h1>Login</h1>
-<p class="muted">Sign in with your product management account.</p>
+<h1>@L["Login"]</h1>
+<p class="muted">@L["LoginSubtitle"]</p>
 
 @if (!string.IsNullOrWhiteSpace(_error))
 {
@@ -20,21 +21,21 @@
     <DataAnnotationsValidator />
     <div class="form-grid">
         <label>
-            Email
+            @L["Email"]
             <InputText @bind-Value="Input.Email" autocomplete="username" />
             <ValidationMessage For="() => Input.Email" />
         </label>
         <label>
-            Password
+            @L["Password"]
             <InputText type="password" @bind-Value="Input.Password" autocomplete="current-password" />
             <ValidationMessage For="() => Input.Password" />
         </label>
         <label class="checkbox-row">
             <InputCheckbox @bind-Value="Input.RememberMe" />
-            Remember me
+            @L["RememberMe"]
         </label>
-        <button class="btn btn-primary" type="submit">Login</button>
-        <p class="muted">No account yet? <a href="register">Register</a></p>
+        <button class="btn btn-primary" type="submit">@L["Login"]</button>
+        <p class="muted">@L["NoAccount"] <a href="register">@L["Register"]</a></p>
     </div>
 </EditForm>
 
@@ -68,8 +69,8 @@
         }
 
         _error = result.IsLockedOut
-            ? "This account is locked. Try again later."
-            : "Invalid email or password.";
+            ? L["AccountLocked"]
+            : L["InvalidCredentials"];
     }
 
     private string GetSafeReturnUrl()

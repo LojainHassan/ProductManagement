@@ -1,14 +1,16 @@
 ﻿@inherits LayoutComponentBase
+@inject IStringLocalizer<SharedResources> L
 
 <div class="app-shell">
     <aside class="sidebar">
         <div class="brand">
             <span class="brand-mark">PM</span>
             <div>
-                <strong>Product Management</strong>
-                <small>Onion architecture</small>
+                <strong>@L["AppName"]</strong>
+                <small>@L["AppSubtitle"]</small>
             </div>
         </div>
+        <LanguageSwitcher />
         <NavMenu />
     </aside>
     <main class="content">
@@ -17,7 +19,7 @@
 </div>
 
 <div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
+    @L["UnhandledError"]
+    <a href="." class="reload">@L["Reload"]</a>
     <span class="dismiss">🗙</span>
 </div>

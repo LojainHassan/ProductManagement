@@ -13,6 +13,8 @@ The application manages categories and products behind authenticated access. Dom
 - ASP.NET Identity for registration, login, logout, lockout, and profile management
 - Entity Framework Core with SQL Server migrations
 - Cookie authentication and route-level authorization
+- English and Arabic localization with a language switcher
+- Right-to-left layout when Arabic is selected
 - Seeded catalog data and a local development account
 
 ---
@@ -69,6 +71,14 @@ Domain         ProductManagement.Domain
 - Account lockout after repeated failed sign-in attempts
 - Automatic redirect of anonymous users to `/login`
 
+### Localization
+
+- English and Arabic user interface
+- Language switcher on the login, registration, and main layouts
+- Culture persisted in the `.AspNetCore.Culture` cookie
+- Arabic pages render with `dir="rtl"`
+- Localized Razor labels, navigation, statuses, validation, and error messages
+
 ---
 
 ## Technology stack
@@ -81,6 +91,7 @@ Domain         ProductManagement.Domain
 | ORM | Entity Framework Core 11 |
 | Database | SQL Server |
 | Authentication | ASP.NET Identity with cookie authentication |
+| Localization | ASP.NET Core request localization, `.resx` resources |
 | Solution format | `.slnx` |
 
 ---
@@ -101,7 +112,9 @@ ProductManagement/
     ├── ProductManagement.Application/
     │   ├── DTOs/
     │   ├── Interfaces/
-    │   └── Services/
+    │   ├── Services/
+    │   ├── ValidationMessages.resx
+    │   └── ValidationMessages.ar.resx
     ├── ProductManagement.Infrastructure/
     │   ├── Identity/
     │   ├── Persistence/
@@ -114,6 +127,8 @@ ProductManagement/
         │   ├── Account/
         │   ├── Layout/
         │   └── Pages/
+        ├── Localization/
+        ├── Resources/
         ├── Properties/
         └── wwwroot/
 ```
@@ -145,7 +160,7 @@ Clone the repository and move to the solution root:
 ```powershell
 git clone https://github.com/LojainHassan/ProductManagement.git
 cd ProductManagement
-git checkout feature/identity
+git checkout feature/localization
 ```
 
 Restore and build:
@@ -261,6 +276,29 @@ Change or remove this seed before any shared or production deployment.
 | `/products/{id}` | Authenticated | Edit a product |
 | `/categories` | Authenticated | Category management |
 | `/profile` | Authenticated | Profile and password |
+| `/culture/set` | Anonymous | Switch the UI language |
+
+---
+
+## Localization
+
+The UI supports English and Arabic. The selected language is stored in a cookie and applied on the next request.
+
+| Item | Value |
+| --- | --- |
+| Default culture | `en` |
+| Supported cultures | `en`, `ar` |
+| Cookie | `.AspNetCore.Culture` |
+| English UI resources | `src/ProductManagement.Web/Resources/SharedResources.resx` |
+| Arabic UI resources | `src/ProductManagement.Web/Resources/SharedResources.ar.resx` |
+| Validation resources | `src/ProductManagement.Application/ValidationMessages.resx` |
+
+Use the language switcher in the sidebar or on the authentication pages. Arabic switches the document direction to RTL.
+
+To add a new UI string:
+
+1. Add the key to both `.resx` files.
+2. Read it in the Razor component with `IStringLocalizer<SharedResources>`.
 
 ---
 
@@ -287,6 +325,7 @@ If Visual Studio reports that it cannot bind the HTTPS port, choose the `http` l
 - Keep Domain free of EF Core and Identity references.
 - Put new business rules in Domain or Application, not in Razor components.
 - Add a migration whenever the SQL Server model changes.
+- Keep English and Arabic resource keys in sync when changing Razor text.
 
 ---
 

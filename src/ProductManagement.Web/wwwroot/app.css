@@ -84,7 +84,7 @@ h1, h2, h3 {
 }
 
 .table th, .table td {
-    text-align: left;
+    text-align: start;
     padding: 0.75rem 0.5rem;
     border-bottom: 1px solid #e6edf5;
 }
@@ -152,6 +152,23 @@ h1, h2, h3 {
 
 .auth-card h1 {
     margin-bottom: 0.35rem;
+}
+
+.auth-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.auth-toolbar .lang-switch {
+    background: #e7eef8;
+    color: #17324d;
+}
+
+html[dir="rtl"] body {
+    font-family: "Segoe UI", "Tahoma", sans-serif;
 }
 
 .valid.modified:not([type=checkbox]) {

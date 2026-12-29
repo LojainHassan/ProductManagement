@@ -3,13 +3,14 @@
 @attribute [Authorize]
 @using System.Security.Claims
 @inject IAccountService AccountService
+@inject IStringLocalizer<SharedResources> L
 
-<PageTitle>Profile</PageTitle>
+<PageTitle>@L["Profile"]</PageTitle>
 
 <div class="page-header">
     <div>
-        <h1>User profile</h1>
-        <p class="muted">Update your account details and password.</p>
+        <h1>@L["UserProfile"]</h1>
+        <p class="muted">@L["ProfileSubtitle"]</p>
     </div>
 </div>
 
@@ -20,52 +21,52 @@
 
 @if (_profile is null)
 {
-    <p>Loading...</p>
+    <p>@L["Loading"]</p>
 }
 else
 {
     <div class="panel" style="margin-bottom: 1rem;">
-        <h2>Account</h2>
-        <p class="muted">@_profile.Email · joined @_profile.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</p>
+        <h2>@L["Account"]</h2>
+        <p class="muted">@_profile.Email · @L["Joined"] @_profile.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy", CultureInfo.CurrentUICulture)</p>
         <EditForm Model="_profileModel" OnValidSubmit="SaveProfileAsync">
             <DataAnnotationsValidator />
             <div class="form-grid">
                 <label>
-                    Full name
+                    @L["FullName"]
                     <InputText @bind-Value="_profileModel.FullName" />
                     <ValidationMessage For="() => _profileModel.FullName" />
                 </label>
                 <label>
-                    Phone number
+                    @L["PhoneNumber"]
                     <InputText @bind-Value="_profileModel.PhoneNumber" />
                     <ValidationMessage For="() => _profileModel.PhoneNumber" />
                 </label>
-                <button class="btn btn-primary" type="submit">Save profile</button>
+                <button class="btn btn-primary" type="submit">@L["SaveProfile"]</button>
             </div>
         </EditForm>
     </div>
 
     <div class="panel">
-        <h2>Change password</h2>
+        <h2>@L["ChangePassword"]</h2>
         <EditForm Model="_passwordModel" OnValidSubmit="ChangePasswordAsync">
             <DataAnnotationsValidator />
             <div class="form-grid">
                 <label>
-                    Current password
+                    @L["CurrentPassword"]
                     <InputText type="password" @bind-Value="_passwordModel.CurrentPassword" />
                     <ValidationMessage For="() => _passwordModel.CurrentPassword" />
                 </label>
                 <label>
-                    New password
+                    @L["NewPassword"]
                     <InputText type="password" @bind-Value="_passwordModel.NewPassword" />
                     <ValidationMessage For="() => _passwordModel.NewPassword" />
                 </label>
                 <label>
-                    Confirm new password
+                    @L["ConfirmNewPassword"]
                     <InputText type="password" @bind-Value="_passwordModel.ConfirmPassword" />
                     <ValidationMessage For="() => _passwordModel.ConfirmPassword" />
                 </label>
-                <button class="btn btn-primary" type="submit">Update password</button>
+                <button class="btn btn-primary" type="submit">@L["UpdatePassword"]</button>
             </div>
         </EditForm>
     </div>
@@ -112,7 +113,7 @@ else
         }
 
         var result = await AccountService.UpdateProfileAsync(_userId, _profileModel);
-        ShowResult(result, "Profile updated.");
+        ShowResult(result, L["ProfileUpdated"]);
         if (result.Succeeded)
         {
             _profile = await AccountService.GetProfileAsync(_userId);
@@ -127,7 +128,7 @@ else
         }
 
         var result = await AccountService.ChangePasswordAsync(_userId, _passwordModel);
-        ShowResult(result, "Password updated.");
+        ShowResult(result, L["PasswordUpdated"]);
         if (result.Succeeded)
         {
             _passwordModel = new ChangePasswordDto();
@@ -137,6 +138,6 @@ else
     private void ShowResult(IdentityOperationResult result, string successMessage)
     {
         _succeeded = result.Succeeded;
-        _message = result.Succeeded ? successMessage : string.Join(" ", result.Errors);
+        _message = result.Succeeded ? successMessage : ErrorLocalizer.TranslateMany(L, result.Errors);
     }
 }

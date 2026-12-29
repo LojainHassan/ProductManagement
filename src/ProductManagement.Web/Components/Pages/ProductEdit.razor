@@ -5,13 +5,14 @@
 @inject IProductService ProductService
 @inject ICategoryService CategoryService
 @inject NavigationManager Navigation
+@inject IStringLocalizer<SharedResources> L
 
-<PageTitle>@(_isNew ? "New product" : "Edit product")</PageTitle>
+<PageTitle>@(_isNew ? L["NewProduct"] : L["EditProduct"])</PageTitle>
 
 <div class="page-header">
     <div>
-        <h1>@(_isNew ? "New product" : "Edit product")</h1>
-        <p class="muted">Saved through the application layer into SQL Server.</p>
+        <h1>@(_isNew ? L["NewProduct"] : L["EditProduct"])</h1>
+        <p class="muted">@L["ProductFormSubtitle"]</p>
     </div>
 </div>
 
@@ -22,7 +23,7 @@
 
 @if (_categories is null)
 {
-    <p>Loading...</p>
+    <p>@L["Loading"]</p>
 }
 else
 {
@@ -31,19 +32,19 @@ else
             <DataAnnotationsValidator />
             <div class="form-grid">
                 <label>
-                    Name
+                    @L["Name"]
                     <InputText @bind-Value="_model.Name" />
                     <ValidationMessage For="() => _model.Name" />
                 </label>
                 <label>
-                    SKU
+                    @L["Sku"]
                     <InputText @bind-Value="_model.Sku" />
                     <ValidationMessage For="() => _model.Sku" />
                 </label>
                 <label>
-                    Category
+                    @L["Category"]
                     <InputSelect @bind-Value="_model.CategoryId">
-                        <option value="0">Select a category</option>
+                        <option value="0">@L["SelectCategory"]</option>
                         @foreach (var category in _categories)
                         {
                             <option value="@category.Id">@category.Name</option>
@@ -52,31 +53,31 @@ else
                     <ValidationMessage For="() => _model.CategoryId" />
                 </label>
                 <label>
-                    Price
+                    @L["Price"]
                     <InputNumber @bind-Value="_model.Price" />
                     <ValidationMessage For="() => _model.Price" />
                 </label>
                 <label>
-                    Stock
+                    @L["Stock"]
                     <InputNumber @bind-Value="_model.StockQuantity" />
                     <ValidationMessage For="() => _model.StockQuantity" />
                 </label>
                 <label>
-                    Status
+                    @L["Status"]
                     <InputSelect @bind-Value="_model.Status">
                         @foreach (var status in Enum.GetValues<ProductStatus>())
                         {
-                            <option value="@status">@status</option>
+                            <option value="@status">@L[$"Status.{status}"]</option>
                         }
                     </InputSelect>
                 </label>
                 <label>
-                    Description
+                    @L["Description"]
                     <InputTextArea @bind-Value="_model.Description" />
                 </label>
                 <div class="actions">
-                    <button class="btn btn-primary" type="submit">Save</button>
-                    <a class="btn btn-secondary" href="products">Cancel</a>
+                    <button class="btn btn-primary" type="submit">@L["Save"]</button>
+                    <a class="btn btn-secondary" href="products">@L["Cancel"]</a>
                 </div>
             </div>
         </EditForm>
@@ -134,7 +135,7 @@ else
         }
         catch (DomainException ex)
         {
-            _error = ex.Message;
+            _error = ErrorLocalizer.Translate(L, ex.Message);
         }
     }
 }

@@ -1,18 +1,20 @@
+@inject IStringLocalizer<SharedResources> L
+
 <nav class="nav-menu">
     <AuthorizeView>
         <Authorized>
-            <NavLink href="" Match="NavLinkMatch.All">Dashboard</NavLink>
-            <NavLink href="products">Products</NavLink>
-            <NavLink href="categories">Categories</NavLink>
-            <NavLink href="profile">Profile</NavLink>
+            <NavLink href="" Match="NavLinkMatch.All">@L["Dashboard"]</NavLink>
+            <NavLink href="products">@L["Products"]</NavLink>
+            <NavLink href="categories">@L["Categories"]</NavLink>
+            <NavLink href="profile">@L["Profile"]</NavLink>
             <form method="post" action="/logout" class="logout-form">
                 <AntiforgeryToken />
-                <button type="submit">Logout</button>
+                <button type="submit">@L["Logout"]</button>
             </form>
         </Authorized>
         <NotAuthorized>
-            <NavLink href="login">Login</NavLink>
-            <NavLink href="register">Register</NavLink>
+            <NavLink href="login">@L["Login"]</NavLink>
+            <NavLink href="register">@L["Register"]</NavLink>
         </NotAuthorized>
     </AuthorizeView>
 </nav>

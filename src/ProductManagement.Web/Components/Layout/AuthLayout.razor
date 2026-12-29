@@ -1,13 +1,17 @@
 @inherits LayoutComponentBase
+@inject IStringLocalizer<SharedResources> L
 
 <div class="auth-shell">
     <div class="auth-card">
-        <div class="brand auth-brand">
-            <span class="brand-mark">PM</span>
-            <div>
-                <strong>Product Management</strong>
-                <small>Identity</small>
+        <div class="auth-toolbar">
+            <div class="brand auth-brand">
+                <span class="brand-mark">PM</span>
+                <div>
+                    <strong>@L["AppName"]</strong>
+                    <small>@L["IdentitySubtitle"]</small>
+                </div>
             </div>
+            <LanguageSwitcher />
         </div>
         @Body
     </div>

@@ -2,13 +2,14 @@
 @rendermode InteractiveServer
 @attribute [Authorize]
 @inject ICategoryService CategoryService
+@inject IStringLocalizer<SharedResources> L
 
-<PageTitle>Categories</PageTitle>
+<PageTitle>@L["Categories"]</PageTitle>
 
 <div class="page-header">
     <div>
-        <h1>Categories</h1>
-        <p class="muted">Group products for the catalog.</p>
+        <h1>@L["Categories"]</h1>
+        <p class="muted">@L["CategoriesSubtitle"]</p>
     </div>
 </div>
 
@@ -18,24 +19,24 @@
 }
 
 <div class="panel" style="margin-bottom: 1rem;">
-    <h2>@(_editId is null ? "Add category" : "Edit category")</h2>
+    <h2>@(_editId is null ? L["AddCategory"] : L["EditCategory"])</h2>
     <EditForm Model="_model" OnValidSubmit="SaveAsync">
         <DataAnnotationsValidator />
         <div class="form-grid">
             <label>
-                Name
+                @L["Name"]
                 <InputText @bind-Value="_model.Name" />
                 <ValidationMessage For="() => _model.Name" />
             </label>
             <label>
-                Description
+                @L["Description"]
                 <InputTextArea @bind-Value="_model.Description" />
             </label>
             <div class="actions">
-                <button class="btn btn-primary" type="submit">Save</button>
+                <button class="btn btn-primary" type="submit">@L["Save"]</button>
                 @if (_editId is not null)
                 {
-                    <button class="btn btn-secondary" type="button" @onclick="ResetForm">Cancel</button>
+                    <button class="btn btn-secondary" type="button" @onclick="ResetForm">@L["Cancel"]</button>
                 }
             </div>
         </div>
@@ -45,16 +46,16 @@
 <div class="panel">
     @if (_categories is null)
     {
-        <p>Loading...</p>
+        <p>@L["Loading"]</p>
     }
     else
     {
         <table class="table">
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Description</th>
-                    <th>Products</th>
+                    <th>@L["Name"]</th>
+                    <th>@L["Description"]</th>
+                    <th>@L["Products"]</th>
                     <th></th>
                 </tr>
             </thead>
@@ -66,8 +67,8 @@
                         <td>@category.Description</td>
                         <td>@category.ProductCount</td>
                         <td class="actions">
-                            <button class="btn btn-secondary" @onclick="() => Edit(category)">Edit</button>
-                            <button class="btn btn-danger" @onclick="() => DeleteAsync(category.Id)">Delete</button>
+                            <button class="btn btn-secondary" @onclick="() => Edit(category)">@L["Edit"]</button>
+                            <button class="btn btn-danger" @onclick="() => DeleteAsync(category.Id)">@L["Delete"]</button>
                         </td>
                     </tr>
                 }
@@ -123,7 +124,7 @@
         }
         catch (DomainException ex)
         {
-            _error = ex.Message;
+            _error = ErrorLocalizer.Translate(L, ex.Message);
         }
     }
 
@@ -141,7 +142,7 @@
         }
         catch (DomainException ex)
         {
-            _error = ex.Message;
+            _error = ErrorLocalizer.Translate(L, ex.Message);
         }
     }
 }

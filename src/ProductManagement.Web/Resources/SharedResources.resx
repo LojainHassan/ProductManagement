@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" use="required" type="xsd:string" /><xsd:attribute name="type" type="xsd:string" /><xsd:attribute name="mimetype" type="xsd:string" /><xsd:attribute ref="xml:space" /></xsd:complexType></xsd:element>
+          <xsd:element name="assembly"><xsd:complexType><xsd:attribute name="alias" type="xsd:string" /><xsd:attribute name="name" type="xsd:string" /></xsd:complexType></xsd:element>
+          <xsd:element name="data"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /><xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" /></xsd:sequence><xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" /><xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" /><xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" /><xsd:attribute ref="xml:space" /></xsd:complexType></xsd:element>
+          <xsd:element name="resheader"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /></xsd:sequence><xsd:attribute name="name" type="xsd:string" use="required" /></xsd:complexType></xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>Product Management</value></data>
+  <data name="AppSubtitle" xml:space="preserve"><value>Onion architecture</value></data>
+  <data name="IdentitySubtitle" xml:space="preserve"><value>Identity</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="English" xml:space="preserve"><value>English</value></data>
+  <data name="Arabic" xml:space="preserve"><value>العربية</value></data>
+  <data name="Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Products" xml:space="preserve"><value>Products</value></data>
+  <data name="Categories" xml:space="preserve"><value>Categories</value></data>
+  <data name="Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Register" xml:space="preserve"><value>Register</value></data>
+  <data name="Logout" xml:space="preserve"><value>Logout</value></data>
+  <data name="AddProduct" xml:space="preserve"><value>Add product</value></data>
+  <data name="DashboardSubtitle" xml:space="preserve"><value>Overview of products stored in SQL Server.</value></data>
+  <data name="LowStock" xml:space="preserve"><value>Low stock</value></data>
+  <data name="RecentProducts" xml:space="preserve"><value>Recent products</value></data>
+  <data name="NoProductsYet" xml:space="preserve"><value>No products yet.</value></data>
+  <data name="NoProductsFound" xml:space="preserve"><value>No products found.</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading...</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Sku" xml:space="preserve"><value>SKU</value></data>
+  <data name="Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Stock" xml:space="preserve"><value>Stock</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ProductsSubtitle" xml:space="preserve"><value>Create, update, and remove catalog items.</value></data>
+  <data name="NewProduct" xml:space="preserve"><value>New product</value></data>
+  <data name="EditProduct" xml:space="preserve"><value>Edit product</value></data>
+  <data name="ProductFormSubtitle" xml:space="preserve"><value>Saved through the application layer into SQL Server.</value></data>
+  <data name="SelectCategory" xml:space="preserve"><value>Select a category</value></data>
+  <data name="CategoriesSubtitle" xml:space="preserve"><value>Group products for the catalog.</value></data>
+  <data name="AddCategory" xml:space="preserve"><value>Add category</value></data>
+  <data name="EditCategory" xml:space="preserve"><value>Edit category</value></data>
+  <data name="LoginSubtitle" xml:space="preserve"><value>Sign in with your product management account.</value></data>
+  <data name="Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="RememberMe" xml:space="preserve"><value>Remember me</value></data>
+  <data name="NoAccount" xml:space="preserve"><value>No account yet?</value></data>
+  <data name="RegisterSubtitle" xml:space="preserve"><value>Create an account to manage products.</value></data>
+  <data name="FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="ConfirmPassword" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="CreateAccount" xml:space="preserve"><value>Create account</value></data>
+  <data name="AlreadyRegistered" xml:space="preserve"><value>Already registered?</value></data>
+  <data name="UserProfile" xml:space="preserve"><value>User profile</value></data>
+  <data name="ProfileSubtitle" xml:space="preserve"><value>Update your account details and password.</value></data>
+  <data name="Account" xml:space="preserve"><value>Account</value></data>
+  <data name="Joined" xml:space="preserve"><value>joined</value></data>
+  <data name="PhoneNumber" xml:space="preserve"><value>Phone number</value></data>
+  <data name="SaveProfile" xml:space="preserve"><value>Save profile</value></data>
+  <data name="ChangePassword" xml:space="preserve"><value>Change password</value></data>
+  <data name="CurrentPassword" xml:space="preserve"><value>Current password</value></data>
+  <data name="NewPassword" xml:space="preserve"><value>New password</value></data>
+  <data name="ConfirmNewPassword" xml:space="preserve"><value>Confirm new password</value></data>
+  <data name="UpdatePassword" xml:space="preserve"><value>Update password</value></data>
+  <data name="ProfileUpdated" xml:space="preserve"><value>Profile updated.</value></data>
+  <data name="PasswordUpdated" xml:space="preserve"><value>Password updated.</value></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Not Found</value></data>
+  <data name="NotFoundMessage" xml:space="preserve"><value>Sorry, the content you are looking for does not exist.</value></data>
+  <data name="UnauthorizedPage" xml:space="preserve"><value>You are signed in, but you cannot open this page.</value></data>
+  <data name="UnhandledError" xml:space="preserve"><value>An unhandled error has occurred.</value></data>
+  <data name="Reload" xml:space="preserve"><value>Reload</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Error</value></data>
+  <data name="ErrorHeading" xml:space="preserve"><value>An error occurred while processing your request.</value></data>
+  <data name="RequestId" xml:space="preserve"><value>Request ID</value></data>
+  <data name="Status.Draft" xml:space="preserve"><value>Draft</value></data>
+  <data name="Status.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Status.Discontinued" xml:space="preserve"><value>Discontinued</value></data>
+  <data name="AccountLocked" xml:space="preserve"><value>This account is locked. Try again later.</value></data>
+  <data name="InvalidCredentials" xml:space="preserve"><value>Invalid email or password.</value></data>
+  <data name="SignInFailed" xml:space="preserve"><value>The account was created, but sign-in failed.</value></data>
+  <data name="Error.Product name is required." xml:space="preserve"><value>Product name is required.</value></data>
+  <data name="Error.SKU is required." xml:space="preserve"><value>SKU is required.</value></data>
+  <data name="Error.Price cannot be negative." xml:space="preserve"><value>Price cannot be negative.</value></data>
+  <data name="Error.Stock quantity cannot be negative." xml:space="preserve"><value>Stock quantity cannot be negative.</value></data>
+  <data name="Error.A category is required." xml:space="preserve"><value>A category is required.</value></data>
+  <data name="Error.Category name is required." xml:space="preserve"><value>Category name is required.</value></data>
+  <data name="Error.Product was not found." xml:space="preserve"><value>Product was not found.</value></data>
+  <data name="Error.Category was not found." xml:space="preserve"><value>Category was not found.</value></data>
+  <data name="Error.The selected category was not found." xml:space="preserve"><value>The selected category was not found.</value></data>
+  <data name="Error.A product with this SKU already exists." xml:space="preserve"><value>A product with this SKU already exists.</value></data>
+  <data name="Error.Cannot delete a category that still has products." xml:space="preserve"><value>Cannot delete a category that still has products.</value></data>
+  <data name="Error.A category with this name already exists." xml:space="preserve"><value>A category with this name already exists.</value></data>
+  <data name="Error.An account with this email already exists." xml:space="preserve"><value>An account with this email already exists.</value></data>
+  <data name="Error.User was not found." xml:space="preserve"><value>User was not found.</value></data>
+  <data name="ReconnectJoining" xml:space="preserve"><value>Rejoining the server...</value></data>
+  <data name="ReconnectRetrying" xml:space="preserve"><value>Rejoin failed... trying again in</value></data>
+  <data name="ReconnectSeconds" xml:space="preserve"><value>seconds.</value></data>
+  <data name="ReconnectFailed" xml:space="preserve"><value>Failed to rejoin. Please retry or reload the page.</value></data>
+  <data name="ReconnectRetry" xml:space="preserve"><value>Retry</value></data>
+  <data name="ReconnectPaused" xml:space="preserve"><value>The session has been paused by the server.</value></data>
+  <data name="ReconnectResumeFailed" xml:space="preserve"><value>Failed to resume the session. Please retry or reload the page.</value></data>
+  <data name="ReconnectResume" xml:space="preserve"><value>Resume</value></data>
+  <data name="The {0} field is required." xml:space="preserve"><value>The {0} field is required.</value></data>
+  <data name="The {0} field is not a valid e-mail address." xml:space="preserve"><value>The {0} field is not a valid e-mail address.</value></data>
+  <data name="The {0} field is not a valid phone number." xml:space="preserve"><value>The {0} field is not a valid phone number.</value></data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve"><value>The field {0} must be a string with a maximum length of {1}.</value></data>
+  <data name="The field {0} must be a string with a minimum length of {2} and a maximum length of {1}." xml:space="preserve"><value>The field {0} must be a string with a minimum length of {2} and a maximum length of {1}.</value></data>
+  <data name="'{0}' and '{1}' do not match." xml:space="preserve"><value>'{0}' and '{1}' do not match.</value></data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve"><value>The field {0} must be between {1} and {2}.</value></data>
+  <data name="DefaultError" xml:space="preserve"><value>An unknown error occurred.</value></data>
+  <data name="ConcurrencyFailure" xml:space="preserve"><value>The record was modified by another user.</value></data>
+  <data name="PasswordMismatch" xml:space="preserve"><value>Incorrect password.</value></data>
+  <data name="InvalidToken" xml:space="preserve"><value>Invalid token.</value></data>
+  <data name="LoginAlreadyAssociated" xml:space="preserve"><value>A user with this login already exists.</value></data>
+  <data name="InvalidUserName" xml:space="preserve"><value>User name '{0}' is invalid.</value></data>
+  <data name="InvalidEmail" xml:space="preserve"><value>Email '{0}' is invalid.</value></data>
+  <data name="DuplicateUserName" xml:space="preserve"><value>User name '{0}' is already taken.</value></data>
+  <data name="DuplicateEmail" xml:space="preserve"><value>Email '{0}' is already taken.</value></data>
+  <data name="InvalidRoleName" xml:space="preserve"><value>Role name '{0}' is invalid.</value></data>
+  <data name="DuplicateRoleName" xml:space="preserve"><value>Role name '{0}' is already taken.</value></data>
+  <data name="UserAlreadyHasPassword" xml:space="preserve"><value>User already has a password set.</value></data>
+  <data name="UserLockoutNotEnabled" xml:space="preserve"><value>Lockout is not enabled for this user.</value></data>
+  <data name="UserAlreadyInRole" xml:space="preserve"><value>User already in role '{0}'.</value></data>
+  <data name="UserNotInRole" xml:space="preserve"><value>User is not in role '{0}'.</value></data>
+  <data name="PasswordTooShort" xml:space="preserve"><value>Passwords must be at least {0} characters.</value></data>
+  <data name="PasswordRequiresUniqueChars" xml:space="preserve"><value>Passwords must use at least {0} different characters.</value></data>
+  <data name="PasswordRequiresNonAlphanumeric" xml:space="preserve"><value>Passwords must have at least one non alphanumeric character.</value></data>
+  <data name="PasswordRequiresDigit" xml:space="preserve"><value>Passwords must have at least one digit ('0'-'9').</value></data>
+  <data name="PasswordRequiresLower" xml:space="preserve"><value>Passwords must have at least one lowercase ('a'-'z').</value></data>
+  <data name="PasswordRequiresUpper" xml:space="preserve"><value>Passwords must have at least one uppercase ('A'-'Z').</value></data>
+  <data name="RecoveryCodeRedemptionFailed" xml:space="preserve"><value>Recovery code redemption failed.</value></data>
+</root>

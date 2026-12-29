@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" use="required" type="xsd:string" /><xsd:attribute name="type" type="xsd:string" /><xsd:attribute name="mimetype" type="xsd:string" /><xsd:attribute ref="xml:space" /></xsd:complexType></xsd:element>
+          <xsd:element name="assembly"><xsd:complexType><xsd:attribute name="alias" type="xsd:string" /><xsd:attribute name="name" type="xsd:string" /></xsd:complexType></xsd:element>
+          <xsd:element name="data"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /><xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" /></xsd:sequence><xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" /><xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" /><xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" /><xsd:attribute ref="xml:space" /></xsd:complexType></xsd:element>
+          <xsd:element name="resheader"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /></xsd:sequence><xsd:attribute name="name" use="required" /></xsd:complexType></xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Required" xml:space="preserve"><value>حقل {0} مطلوب.</value></data>
+  <data name="Email" xml:space="preserve"><value>حقل {0} ليس بريداً إلكترونياً صالحاً.</value></data>
+  <data name="Phone" xml:space="preserve"><value>حقل {0} ليس رقم هاتف صالحاً.</value></data>
+  <data name="StringLength" xml:space="preserve"><value>يجب ألا يتجاوز حقل {0} {1} حرفاً.</value></data>
+  <data name="StringLengthMin" xml:space="preserve"><value>يجب أن يكون حقل {0} بين {2} و{1} حرفاً.</value></data>
+  <data name="Compare" xml:space="preserve"><value>'{0}' و'{1}' غير متطابقين.</value></data>
+  <data name="Range" xml:space="preserve"><value>يجب أن تكون قيمة {0} بين {1} و{2}.</value></data>
+  <data name="FieldEmail" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="FieldPassword" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="FieldFullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="FieldConfirmPassword" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="FieldCurrentPassword" xml:space="preserve"><value>كلمة المرور الحالية</value></data>
+  <data name="FieldNewPassword" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
+  <data name="FieldConfirmNewPassword" xml:space="preserve"><value>تأكيد كلمة المرور الجديدة</value></data>
+  <data name="FieldPhoneNumber" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="FieldName" xml:space="preserve"><value>الاسم</value></data>
+  <data name="FieldSku" xml:space="preserve"><value>رمز المنتج</value></data>
+  <data name="FieldDescription" xml:space="preserve"><value>الوصف</value></data>
+  <data name="FieldPrice" xml:space="preserve"><value>السعر</value></data>
+  <data name="FieldStock" xml:space="preserve"><value>المخزون</value></data>
+  <data name="FieldCategory" xml:space="preserve"><value>التصنيف</value></data>
+</root>
