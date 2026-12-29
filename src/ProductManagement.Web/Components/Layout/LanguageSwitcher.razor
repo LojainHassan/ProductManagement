@@ -1,20 +1,4 @@
-@inject IStringLocalizer<SharedResources> L
-@inject NavigationManager Navigation
-
-<div class="lang-switch" role="group" aria-label="@L["Language"]">
-    <a class="@Css("en")" href="@BuildUrl("en")" data-enhance-nav="false">@L["English"]</a>
-    <a class="@Css("ar")" href="@BuildUrl("ar")" data-enhance-nav="false">@L["Arabic"]</a>
+<div class="lang-switch" role="group" aria-label="@Localizer["Language"]">
+    <a class="@Css("en")" href="@BuildUrl("en")" data-enhance-nav="false">@Localizer["English"]</a>
+    <a class="@Css("ar")" href="@BuildUrl("ar")" data-enhance-nav="false">@Localizer["Arabic"]</a>
 </div>
-
-@code {
-    private string CurrentCulture => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-
-    private string Css(string culture) => CurrentCulture == culture ? "active" : string.Empty;
-
-    private string BuildUrl(string culture)
-    {
-        var relativePath = Navigation.ToBaseRelativePath(Navigation.Uri);
-        var redirectUri = string.IsNullOrWhiteSpace(relativePath) ? "/" : $"/{relativePath}";
-        return $"/culture/set?culture={culture}&redirectUri={Uri.EscapeDataString(redirectUri)}";
-    }
-}

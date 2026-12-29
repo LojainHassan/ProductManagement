@@ -1,18 +1,59 @@
 @inherits LayoutComponentBase
-@inject IStringLocalizer<SharedResources> L
 
 <div class="auth-shell">
-    <div class="auth-card">
-        <div class="auth-toolbar">
-            <div class="brand auth-brand">
-                <span class="brand-mark">PM</span>
-                <div>
-                    <strong>@L["AppName"]</strong>
-                    <small>@L["IdentitySubtitle"]</small>
+    <aside class="auth-brand-panel">
+        <header class="auth-brand-header">
+            <div class="auth-brand">
+                <span class="auth-brand-mark">PM</span>
+                <div class="auth-brand-copy">
+                    <strong>@Localizer["AppName"]</strong>
+                    <small>@Localizer["AuthBrandSubtitle"]</small>
                 </div>
             </div>
             <LanguageSwitcher />
+        </header>
+
+        <div class="auth-brand-body">
+            <p class="auth-brand-kicker">@Localizer["AuthPortalKicker"]</p>
+            <h1>@Localizer["AuthPortalTitle"]</h1>
+            <p class="auth-brand-lead">@Localizer["AuthPortalLead"]</p>
+
+            <ul class="auth-capability-list">
+                <li>
+                    <RadzenIcon Icon="inventory_2" />
+                    <div>
+                        <strong>@Localizer["AuthPointCatalog"]</strong>
+                        <span>@Localizer["AuthPointCatalogText"]</span>
+                    </div>
+                </li>
+                <li>
+                    <RadzenIcon Icon="category" />
+                    <div>
+                        <strong>@Localizer["AuthPointCategories"]</strong>
+                        <span>@Localizer["AuthPointCategoriesText"]</span>
+                    </div>
+                </li>
+                <li>
+                    <RadzenIcon Icon="verified_user" />
+                    <div>
+                        <strong>@Localizer["AuthPointAccess"]</strong>
+                        <span>@Localizer["AuthPointAccessText"]</span>
+                    </div>
+                </li>
+            </ul>
         </div>
-        @Body
-    </div>
+
+        <footer class="auth-brand-footer">
+            <RadzenIcon Icon="lock" />
+            <span>@Localizer["AuthSecureNote"]</span>
+        </footer>
+    </aside>
+
+    <main class="auth-form-panel">
+        <div class="auth-card-wrap">
+            <RadzenCard class="auth-card">
+                @Body
+            </RadzenCard>
+        </div>
+    </main>
 </div>

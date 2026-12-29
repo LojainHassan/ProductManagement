@@ -20,6 +20,17 @@
   <data name="AppName" xml:space="preserve"><value>Product Management</value></data>
   <data name="AppSubtitle" xml:space="preserve"><value>Onion architecture</value></data>
   <data name="IdentitySubtitle" xml:space="preserve"><value>Identity</value></data>
+  <data name="AuthBrandSubtitle" xml:space="preserve"><value>Enterprise catalog workspace</value></data>
+  <data name="AuthPortalKicker" xml:space="preserve"><value>Secure access</value></data>
+  <data name="AuthPortalTitle" xml:space="preserve"><value>Product operations portal</value></data>
+  <data name="AuthPortalLead" xml:space="preserve"><value>Manage products, categories, and account access from one controlled workspace.</value></data>
+  <data name="AuthPointCatalog" xml:space="preserve"><value>Central product catalog</value></data>
+  <data name="AuthPointCatalogText" xml:space="preserve"><value>Maintain products, pricing, and stock in one place.</value></data>
+  <data name="AuthPointCategories" xml:space="preserve"><value>Structured categories</value></data>
+  <data name="AuthPointCategoriesText" xml:space="preserve"><value>Organize the catalog for consistent reporting.</value></data>
+  <data name="AuthPointAccess" xml:space="preserve"><value>Controlled account access</value></data>
+  <data name="AuthPointAccessText" xml:space="preserve"><value>Use a verified identity before entering the system.</value></data>
+  <data name="AuthSecureNote" xml:space="preserve"><value>Authorized personnel only.</value></data>
   <data name="Language" xml:space="preserve"><value>Language</value></data>
   <data name="English" xml:space="preserve"><value>English</value></data>
   <data name="Arabic" xml:space="preserve"><value>العربية</value></data>

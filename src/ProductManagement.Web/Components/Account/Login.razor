@@ -1,90 +1,66 @@
 @page "/login"
 @layout AuthLayout
 @attribute [AllowAnonymous]
-@using Microsoft.AspNetCore.Identity
-@using ProductManagement.Infrastructure.Identity
-@inject SignInManager<ApplicationUser> SignInManager
-@inject NavigationManager Navigation
-@inject IStringLocalizer<SharedResources> L
 
-<PageTitle>@L["Login"]</PageTitle>
+<PageTitle>@Localizer["Login"]</PageTitle>
 
-<h1>@L["Login"]</h1>
-<p class="muted">@L["LoginSubtitle"]</p>
+<div class="auth-form">
+    <header class="auth-form-header">
+        <RadzenText TextStyle="TextStyle.Overline" class="auth-form-kicker">@Localizer["IdentitySubtitle"]</RadzenText>
+        <RadzenText TextStyle="TextStyle.H5" TagName="TagName.H1" class="auth-form-title">@Localizer["Login"]</RadzenText>
+        <p class="auth-form-lead">@Localizer["LoginSubtitle"]</p>
+    </header>
 
-@if (!string.IsNullOrWhiteSpace(_error))
-{
-    <div class="alert alert-error">@_error</div>
-}
-
-<EditForm Model="Input" method="post" OnValidSubmit="LoginAsync" FormName="login">
-    <DataAnnotationsValidator />
-    <div class="form-grid">
-        <label>
-            @L["Email"]
-            <InputText @bind-Value="Input.Email" autocomplete="username" />
-            <ValidationMessage For="() => Input.Email" />
-        </label>
-        <label>
-            @L["Password"]
-            <InputText type="password" @bind-Value="Input.Password" autocomplete="current-password" />
-            <ValidationMessage For="() => Input.Password" />
-        </label>
-        <label class="checkbox-row">
-            <InputCheckbox @bind-Value="Input.RememberMe" />
-            @L["RememberMe"]
-        </label>
-        <button class="btn btn-primary" type="submit">@L["Login"]</button>
-        <p class="muted">@L["NoAccount"] <a href="register">@L["Register"]</a></p>
-    </div>
-</EditForm>
-
-@code {
-    private LoginDto? _input;
-
-    [SupplyParameterFromForm]
-    private LoginDto Input
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
     {
-        get => _input ??= new();
-        set => _input = value;
+        <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false" class="auth-form-alert">
+            @ErrorMessage
+        </RadzenAlert>
     }
 
-    [SupplyParameterFromQuery]
-    private string? ReturnUrl { get; set; }
+    <EditForm Model="Input" method="post" OnValidSubmit="LoginAsync" FormName="login">
+        <DataAnnotationsValidator />
+        <div class="auth-form-fields">
+            <RadzenFormField Text="@Localizer["Email"]" Variant="Variant.Outlined" class="auth-field">
+                <Start>
+                    <RadzenIcon Icon="mail" />
+                </Start>
+                <ChildContent>
+                    <RadzenTextBox Name="Input.Email" @bind-Value="Input.Email" AutoCompleteType="AutoCompleteType.Email" />
+                </ChildContent>
+                <Helper>
+                    <ValidationMessage For="() => Input.Email" />
+                </Helper>
+            </RadzenFormField>
 
-    private string? _error;
+            <RadzenFormField Text="@Localizer["Password"]" Variant="Variant.Outlined" class="auth-field">
+                <Start>
+                    <RadzenIcon Icon="lock" />
+                </Start>
+                <ChildContent>
+                    <RadzenPassword Name="Input.Password" @bind-Value="Input.Password" AutoCompleteType="AutoCompleteType.CurrentPassword" />
+                </ChildContent>
+                <Helper>
+                    <ValidationMessage For="() => Input.Password" />
+                </Helper>
+            </RadzenFormField>
 
-    private async Task LoginAsync()
-    {
-        var result = await SignInManager.PasswordSignInAsync(
-            Input.Email.Trim(),
-            Input.Password,
-            Input.RememberMe,
-            lockoutOnFailure: true);
+            <label class="auth-remember">
+                <input type="checkbox" name="Input.RememberMe" value="true" checked="@Input.RememberMe" />
+                <span>@Localizer["RememberMe"]</span>
+            </label>
 
-        if (result.Succeeded)
-        {
-            Navigation.NavigateTo(GetSafeReturnUrl(), forceLoad: true);
-            return;
-        }
+            <RadzenButton ButtonType="ButtonType.Submit"
+                          Text="@Localizer["Login"]"
+                          Icon="login"
+                          ButtonStyle="ButtonStyle.Primary"
+                          Size="ButtonSize.Large"
+                          class="auth-submit" />
 
-        _error = result.IsLockedOut
-            ? L["AccountLocked"]
-            : L["InvalidCredentials"];
-    }
-
-    private string GetSafeReturnUrl()
-    {
-        if (string.IsNullOrWhiteSpace(ReturnUrl))
-        {
-            return "/";
-        }
-
-        if (Uri.TryCreate(ReturnUrl, UriKind.Relative, out _) && ReturnUrl.StartsWith('/') && !ReturnUrl.StartsWith("//"))
-        {
-            return ReturnUrl;
-        }
-
-        return "/";
-    }
-}
+            <p class="auth-switch">
+                <span>@Localizer["NoAccount"]</span>
+                <RadzenLink Path="register" Text="@Localizer["Register"]" />
+            </p>
+        </div>
+    </EditForm>
+</div>

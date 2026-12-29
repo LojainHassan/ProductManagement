@@ -6,6 +6,7 @@ using ProductManagement.Infrastructure;
 using ProductManagement.Infrastructure.Identity;
 using ProductManagement.Web.Components;
 using ProductManagement.Web.Localization;
+using Radzen;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,7 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddLocalization();
+builder.Services.AddRadzenComponents();
 
 var supportedCultures = new[] { new CultureInfo("en"), new CultureInfo("ar") };
 builder.Services.Configure<RequestLocalizationOptions>(options =>

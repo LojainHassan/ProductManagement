@@ -1,0 +1,21 @@
+.auth-form .rz-button.rz-primary.auth-submit {
+    background-color: #1f4e79;
+    border-color: #1f4e79;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.auth-form .rz-button.rz-primary.auth-submit:hover {
+    background-color: #163a5c;
+    border-color: #163a5c;
+}
+
+.auth-form .rz-form-field.rz-state-focused .rz-form-field-content,
+.auth-form .rz-textbox:focus,
+.auth-form .rz-password:focus-within {
+    border-color: #1f4e79;
+}
+
+.auth-form .rz-link {
+    color: #1f4e79;
+}

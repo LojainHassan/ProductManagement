@@ -1,87 +1,88 @@
 @page "/register"
 @layout AuthLayout
 @attribute [AllowAnonymous]
-@using Microsoft.AspNetCore.Identity
-@using ProductManagement.Infrastructure.Identity
-@inject IAccountService AccountService
-@inject SignInManager<ApplicationUser> SignInManager
-@inject UserManager<ApplicationUser> UserManager
-@inject NavigationManager Navigation
-@inject IStringLocalizer<SharedResources> L
 
-<PageTitle>@L["Register"]</PageTitle>
+<PageTitle>@Localizer["Register"]</PageTitle>
 
-<h1>@L["Register"]</h1>
-<p class="muted">@L["RegisterSubtitle"]</p>
+<div class="auth-form">
+    <header class="auth-form-header">
+        <RadzenText TextStyle="TextStyle.Overline" class="auth-form-kicker">@Localizer["IdentitySubtitle"]</RadzenText>
+        <RadzenText TextStyle="TextStyle.H5" TagName="TagName.H1" class="auth-form-title">@Localizer["Register"]</RadzenText>
+        <p class="auth-form-lead">@Localizer["RegisterSubtitle"]</p>
+    </header>
 
-@if (_errors.Count > 0)
-{
-    <div class="alert alert-error">
-        @foreach (var error in _errors)
-        {
-            <div>@error</div>
-        }
-    </div>
-}
-
-<EditForm Model="Input" method="post" OnValidSubmit="RegisterAsync" FormName="register">
-    <DataAnnotationsValidator />
-    <div class="form-grid">
-        <label>
-            @L["FullName"]
-            <InputText @bind-Value="Input.FullName" autocomplete="name" />
-            <ValidationMessage For="() => Input.FullName" />
-        </label>
-        <label>
-            @L["Email"]
-            <InputText @bind-Value="Input.Email" autocomplete="username" />
-            <ValidationMessage For="() => Input.Email" />
-        </label>
-        <label>
-            @L["Password"]
-            <InputText type="password" @bind-Value="Input.Password" autocomplete="new-password" />
-            <ValidationMessage For="() => Input.Password" />
-        </label>
-        <label>
-            @L["ConfirmPassword"]
-            <InputText type="password" @bind-Value="Input.ConfirmPassword" autocomplete="new-password" />
-            <ValidationMessage For="() => Input.ConfirmPassword" />
-        </label>
-        <button class="btn btn-primary" type="submit">@L["CreateAccount"]</button>
-        <p class="muted">@L["AlreadyRegistered"] <a href="login">@L["Login"]</a></p>
-    </div>
-</EditForm>
-
-@code {
-    private RegisterDto? _input;
-
-    [SupplyParameterFromForm]
-    private RegisterDto Input
+    @if (Errors.Count > 0)
     {
-        get => _input ??= new();
-        set => _input = value;
+        <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false" class="auth-form-alert">
+            @foreach (var error in Errors)
+            {
+                <div>@error</div>
+            }
+        </RadzenAlert>
     }
 
-    private readonly List<string> _errors = [];
+    <EditForm Model="Input" method="post" OnValidSubmit="RegisterAsync" FormName="register">
+        <DataAnnotationsValidator />
+        <div class="auth-form-fields">
+            <RadzenFormField Text="@Localizer["FullName"]" Variant="Variant.Outlined" class="auth-field">
+                <Start>
+                    <RadzenIcon Icon="person" />
+                </Start>
+                <ChildContent>
+                    <RadzenTextBox Name="Input.FullName" @bind-Value="Input.FullName" AutoCompleteType="AutoCompleteType.Name" />
+                </ChildContent>
+                <Helper>
+                    <ValidationMessage For="() => Input.FullName" />
+                </Helper>
+            </RadzenFormField>
 
-    private async Task RegisterAsync()
-    {
-        _errors.Clear();
-        var result = await AccountService.RegisterAsync(Input);
-        if (!result.Succeeded || string.IsNullOrWhiteSpace(result.UserId))
-        {
-            _errors.AddRange(result.Errors.Select(error => ErrorLocalizer.Translate(L, error)));
-            return;
-        }
+            <RadzenFormField Text="@Localizer["Email"]" Variant="Variant.Outlined" class="auth-field">
+                <Start>
+                    <RadzenIcon Icon="mail" />
+                </Start>
+                <ChildContent>
+                    <RadzenTextBox Name="Input.Email" @bind-Value="Input.Email" AutoCompleteType="AutoCompleteType.Email" />
+                </ChildContent>
+                <Helper>
+                    <ValidationMessage For="() => Input.Email" />
+                </Helper>
+            </RadzenFormField>
 
-        var user = await UserManager.FindByIdAsync(result.UserId);
-        if (user is null)
-        {
-            _errors.Add(L["SignInFailed"]);
-            return;
-        }
+            <RadzenFormField Text="@Localizer["Password"]" Variant="Variant.Outlined" class="auth-field">
+                <Start>
+                    <RadzenIcon Icon="lock" />
+                </Start>
+                <ChildContent>
+                    <RadzenPassword Name="Input.Password" @bind-Value="Input.Password" AutoCompleteType="AutoCompleteType.NewPassword" />
+                </ChildContent>
+                <Helper>
+                    <ValidationMessage For="() => Input.Password" />
+                </Helper>
+            </RadzenFormField>
 
-        await SignInManager.SignInAsync(user, isPersistent: false);
-        Navigation.NavigateTo("/", forceLoad: true);
-    }
-}
+            <RadzenFormField Text="@Localizer["ConfirmPassword"]" Variant="Variant.Outlined" class="auth-field">
+                <Start>
+                    <RadzenIcon Icon="verified_user" />
+                </Start>
+                <ChildContent>
+                    <RadzenPassword Name="Input.ConfirmPassword" @bind-Value="Input.ConfirmPassword" AutoCompleteType="AutoCompleteType.NewPassword" />
+                </ChildContent>
+                <Helper>
+                    <ValidationMessage For="() => Input.ConfirmPassword" />
+                </Helper>
+            </RadzenFormField>
+
+            <RadzenButton ButtonType="ButtonType.Submit"
+                          Text="@Localizer["CreateAccount"]"
+                          Icon="person_add"
+                          ButtonStyle="ButtonStyle.Primary"
+                          Size="ButtonSize.Large"
+                          class="auth-submit" />
+
+            <p class="auth-switch">
+                <span>@Localizer["AlreadyRegistered"]</span>
+                <RadzenLink Path="login" Text="@Localizer["Login"]" />
+            </p>
+        </div>
+    </EditForm>
+</div>

@@ -1,0 +1,83 @@
+.auth-form {
+    display: grid;
+    gap: 1.15rem;
+}
+
+.auth-form-header {
+    display: grid;
+    gap: 0.35rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #e6ebf1;
+}
+
+.auth-form-lead {
+    margin: 0;
+    color: #5c6b7a;
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+.auth-form-fields {
+    display: grid;
+    gap: 1rem;
+}
+
+.auth-remember {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #1c2b3a;
+    font-weight: 500;
+}
+
+.auth-remember input {
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: #1f4e79;
+}
+
+.auth-switch {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.15rem 0 0;
+    color: #5c6b7a;
+    font-size: 0.92rem;
+}
+
+.auth-form ::deep .auth-form-kicker {
+    color: #1f4e79;
+    letter-spacing: 0.08em;
+}
+
+.auth-form ::deep .auth-form-title {
+    margin: 0;
+    color: #0f2744;
+    font-weight: 700;
+}
+
+.auth-form ::deep .auth-field,
+.auth-form ::deep .rz-form-field,
+.auth-form ::deep .rz-textbox,
+.auth-form ::deep .rz-password,
+.auth-form ::deep .auth-submit {
+    width: 100%;
+}
+
+.auth-form ::deep .auth-submit {
+    text-transform: none;
+    letter-spacing: 0;
+    background: #1f4e79;
+    border-color: #1f4e79;
+}
+
+.auth-form ::deep .auth-switch .rz-link {
+    font-weight: 600;
+    color: #1f4e79;
+}
+
+.auth-form ::deep .validation-message {
+    color: #b42318;
+    font-size: 0.82rem;
+}

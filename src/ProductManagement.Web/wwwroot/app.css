@@ -150,23 +150,6 @@ h1, h2, h3 {
     font-weight: 500;
 }
 
-.auth-card h1 {
-    margin-bottom: 0.35rem;
-}
-
-.auth-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 1.2rem;
-}
-
-.auth-toolbar .lang-switch {
-    background: #e7eef8;
-    color: #17324d;
-}
-
 html[dir="rtl"] body {
     font-family: "Segoe UI", "Tahoma", sans-serif;
 }

@@ -20,6 +20,17 @@
   <data name="AppName" xml:space="preserve"><value>إدارة المنتجات</value></data>
   <data name="AppSubtitle" xml:space="preserve"><value>معمارية البصلة</value></data>
   <data name="IdentitySubtitle" xml:space="preserve"><value>الهوية</value></data>
+  <data name="AuthBrandSubtitle" xml:space="preserve"><value>مساحة عمل مؤسسية للكتالوج</value></data>
+  <data name="AuthPortalKicker" xml:space="preserve"><value>دخول آمن</value></data>
+  <data name="AuthPortalTitle" xml:space="preserve"><value>بوابة عمليات المنتجات</value></data>
+  <data name="AuthPortalLead" xml:space="preserve"><value>إدارة المنتجات والتصنيفات وصلاحيات الحساب من مساحة عمل واحدة ومنضبطة.</value></data>
+  <data name="AuthPointCatalog" xml:space="preserve"><value>كتالوج منتجات مركزي</value></data>
+  <data name="AuthPointCatalogText" xml:space="preserve"><value>إدارة المنتجات والأسعار والمخزون في مكان واحد.</value></data>
+  <data name="AuthPointCategories" xml:space="preserve"><value>تصنيفات منظمة</value></data>
+  <data name="AuthPointCategoriesText" xml:space="preserve"><value>تنظيم الكتالوج بما يدعم تقارير متسقة.</value></data>
+  <data name="AuthPointAccess" xml:space="preserve"><value>وصول مضبوط للحساب</value></data>
+  <data name="AuthPointAccessText" xml:space="preserve"><value>استخدم هوية موثّقة قبل الدخول إلى النظام.</value></data>
+  <data name="AuthSecureNote" xml:space="preserve"><value>للاستخدام المصرّح به فقط.</value></data>
   <data name="Language" xml:space="preserve"><value>اللغة</value></data>
   <data name="English" xml:space="preserve"><value>English</value></data>
   <data name="Arabic" xml:space="preserve"><value>العربية</value></data>
