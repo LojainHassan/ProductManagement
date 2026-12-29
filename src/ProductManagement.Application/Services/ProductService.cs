@@ -1,3 +1,4 @@
+using AutoMapper;
 using ProductManagement.Application.DTOs;
 using ProductManagement.Application.Interfaces;
 using ProductManagement.Domain.Entities;
@@ -9,22 +10,24 @@ namespace ProductManagement.Application.Services;
 public class ProductService : IProductService
 {
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
 
-    public ProductService(IUnitOfWork unitOfWork)
+    public ProductService(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
+        _mapper = mapper;
     }
 
     public async Task<IReadOnlyList<ProductDto>> GetAllAsync(CancellationToken cancellationToken = default)
     {
         var products = await _unitOfWork.Products.ListWithCategoryAsync(cancellationToken);
-        return products.Select(Map).ToList();
+        return _mapper.Map<IReadOnlyList<ProductDto>>(products);
     }
 
     public async Task<ProductDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
         var product = await _unitOfWork.Products.GetByIdWithCategoryAsync(id, cancellationToken);
-        return product is null ? null : Map(product);
+        return product is null ? null : _mapper.Map<ProductDto>(product);
     }
 
     public async Task<ProductDto> CreateAsync(SaveProductDto dto, CancellationToken cancellationToken = default)
@@ -46,7 +49,7 @@ public class ProductService : IProductService
 
         var created = await _unitOfWork.Products.GetByIdWithCategoryAsync(product.Id, cancellationToken)
             ?? product;
-        return Map(created);
+        return _mapper.Map<ProductDto>(created);
     }
 
     public async Task UpdateAsync(int id, SaveProductDto dto, CancellationToken cancellationToken = default)
@@ -96,17 +99,4 @@ public class ProductService : IProductService
             throw new DomainException("A product with this SKU already exists.");
         }
     }
-
-    internal static ProductDto Map(Product product) => new()
-    {
-        Id = product.Id,
-        Name = product.Name,
-        Sku = product.Sku,
-        Description = product.Description,
-        Price = product.Price,
-        StockQuantity = product.StockQuantity,
-        Status = product.Status,
-        CategoryId = product.CategoryId,
-        CategoryName = product.Category?.Name ?? string.Empty
-    };
 }

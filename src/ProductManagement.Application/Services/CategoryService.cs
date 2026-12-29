@@ -1,3 +1,4 @@
+using AutoMapper;
 using ProductManagement.Application.DTOs;
 using ProductManagement.Application.Interfaces;
 using ProductManagement.Domain.Entities;
@@ -9,10 +10,12 @@ namespace ProductManagement.Application.Services;
 public class CategoryService : ICategoryService
 {
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
 
-    public CategoryService(IUnitOfWork unitOfWork)
+    public CategoryService(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
+        _mapper = mapper;
     }
 
     public async Task<IReadOnlyList<CategoryDto>> GetAllAsync(CancellationToken cancellationToken = default)
@@ -22,7 +25,7 @@ public class CategoryService : ICategoryService
 
         return categories
             .OrderBy(c => c.Name)
-            .Select(c => Map(c, products.Count(p => p.CategoryId == c.Id)))
+            .Select(c => MapCategory(c, products.Count(p => p.CategoryId == c.Id)))
             .ToList();
     }
 
@@ -35,7 +38,7 @@ public class CategoryService : ICategoryService
         }
 
         var products = await _unitOfWork.Products.ListAsync(cancellationToken);
-        return Map(category, products.Count(p => p.CategoryId == category.Id));
+        return MapCategory(category, products.Count(p => p.CategoryId == category.Id));
     }
 
     public async Task<CategoryDto> CreateAsync(SaveCategoryDto dto, CancellationToken cancellationToken = default)
@@ -46,7 +49,7 @@ public class CategoryService : ICategoryService
         await _unitOfWork.Categories.AddAsync(category, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return Map(category, 0);
+        return MapCategory(category, 0);
     }
 
     public async Task UpdateAsync(int id, SaveCategoryDto dto, CancellationToken cancellationToken = default)
@@ -83,11 +86,10 @@ public class CategoryService : ICategoryService
         }
     }
 
-    private static CategoryDto Map(Category category, int productCount) => new()
+    private CategoryDto MapCategory(Category category, int productCount)
     {
-        Id = category.Id,
-        Name = category.Name,
-        Description = category.Description,
-        ProductCount = productCount
-    };
+        var dto = _mapper.Map<CategoryDto>(category);
+        dto.ProductCount = productCount;
+        return dto;
+    }
 }

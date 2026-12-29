@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261229154454_AddIdentity";
+    public override string LastMigrationId => "20261229160955_AddSettingsAndCurrencies";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -191,6 +191,63 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Categories");
             });
 
+        modelBuilder.Entity("ProductManagement.Domain.Entities.Currency", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Code")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .HasColumnType("nvarchar(3)");
+
+                b.Property<DateTime>("CreatedAtUtc")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("DecimalPlaces")
+                    .HasColumnType("int");
+
+                b.Property<decimal>("ExchangeRate")
+                    .HasPrecision(18, 6)
+                    .HasColumnType("decimal(18,6)");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("bit");
+
+                b.Property<bool>("IsDefault")
+                    .HasColumnType("bit");
+
+                b.Property<string>("NameAr")
+                    .IsRequired()
+                    .HasMaxLength(80)
+                    .HasColumnType("nvarchar(80)");
+
+                b.Property<string>("NameEn")
+                    .IsRequired()
+                    .HasMaxLength(80)
+                    .HasColumnType("nvarchar(80)");
+
+                b.Property<string>("Symbol")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("nvarchar(8)");
+
+                b.Property<DateTime?>("UpdatedAtUtc")
+                    .HasColumnType("datetime2");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Code")
+                    .IsUnique();
+
+                b.HasIndex("IsDefault");
+
+                b.ToTable("Currencies");
+            });
+
         modelBuilder.Entity("ProductManagement.Domain.Entities.Product", b =>
             {
                 var id = b.Property<int>("Id")
@@ -241,6 +298,88 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("Products");
+            });
+
+        modelBuilder.Entity("ProductManagement.Domain.Entities.SystemSettings", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("AccentColor")
+                    .IsRequired()
+                    .HasMaxLength(7)
+                    .HasColumnType("nvarchar(7)");
+
+                b.Property<string>("BackgroundColor")
+                    .IsRequired()
+                    .HasMaxLength(7)
+                    .HasColumnType("nvarchar(7)");
+
+                b.Property<string>("ButtonColor")
+                    .IsRequired()
+                    .HasMaxLength(7)
+                    .HasColumnType("nvarchar(7)");
+
+                b.Property<string>("ConcurrencyStamp")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<DateTime>("CreatedAtUtc")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("CurrencyId")
+                    .HasColumnType("int");
+
+                b.Property<string>("FontFamily")
+                    .IsRequired()
+                    .HasMaxLength(80)
+                    .HasColumnType("nvarchar(80)");
+
+                b.Property<string>("HeaderTextAr")
+                    .HasMaxLength(250)
+                    .HasColumnType("nvarchar(250)");
+
+                b.Property<string>("HeaderTextEn")
+                    .HasMaxLength(250)
+                    .HasColumnType("nvarchar(250)");
+
+                b.Property<string>("LogoUrl")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<string>("PrimaryTextColor")
+                    .IsRequired()
+                    .HasMaxLength(7)
+                    .HasColumnType("nvarchar(7)");
+
+                b.Property<string>("SiteNameAr")
+                    .IsRequired()
+                    .HasMaxLength(120)
+                    .HasColumnType("nvarchar(120)");
+
+                b.Property<string>("SiteNameEn")
+                    .IsRequired()
+                    .HasMaxLength(120)
+                    .HasColumnType("nvarchar(120)");
+
+                b.Property<string>("StoreBackgroundColor")
+                    .IsRequired()
+                    .HasMaxLength(7)
+                    .HasColumnType("nvarchar(7)");
+
+                b.Property<DateTime?>("UpdatedAtUtc")
+                    .HasColumnType("datetime2");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CurrencyId");
+
+                b.ToTable("SystemSettings");
             });
 
         modelBuilder.Entity("ProductManagement.Infrastructure.Identity.ApplicationUser", b =>
@@ -376,6 +515,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Category");
+            });
+
+        modelBuilder.Entity("ProductManagement.Domain.Entities.SystemSettings", b =>
+            {
+                b.HasOne("ProductManagement.Domain.Entities.Currency", "Currency")
+                    .WithMany()
+                    .HasForeignKey("CurrencyId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Currency");
             });
 
         modelBuilder.Entity("ProductManagement.Domain.Entities.Category", b =>
